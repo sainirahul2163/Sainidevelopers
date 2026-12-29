@@ -29,7 +29,8 @@ Any static host works (Vercel, Netlify, Cloudflare Pages). Build command `npm ru
 | Google search data (schema) | `src/data/schema.ts` |
 | Home page | `src/pages/index.astro` |
 | Colours, type, layout | `src/styles/global.css` |
-| Before and after slider | `src/components/BeforeAfter.astro`, pictures `hall`, `hall_old`, `bath`, `bath_old` in `public/img` |
+| Before and after sliders | `src/components/BeforeAfter.astro`, pictures `bathroom`, `bathroom-old`, `kitchen`, `kitchen-old` in `public/img` |
+| Tile ideas film | `src/components/TileIdeas.astro`, `public/video/tile-ideas.mp4` and its first picture `tile-ideas.webp` |
 | Home page film | `public/video/` |
 
 - **Office address:** fill in `address` in `src/data/site.ts`. It then shows on the contact page, in the footer and in the search data.
@@ -38,7 +39,7 @@ Any static host works (Vercel, Netlify, Cloudflare Pages). Build command `npm ru
 
 ## Pictures and film
 
-The film, the rooms and the floor animation are 3D renders made for this site. They are not photos of finished projects, so don't caption them as such. The Ace Atmosphere picture is the builder's artist's impression.
+The home page film, the rooms and the floor animation are 3D renders made for this site. They are not photos of finished projects, so don't caption them as such. The tile ideas film was supplied by the business and shows design ideas, not finished jobs. The Ace Atmosphere picture is the builder's artist's impression.
 
 The Blender scripts are in `render/`. You don't need them to run or change the site. `render/render.sh` lists every step in order, and `tools/assets.py` turns the results into web files.
 

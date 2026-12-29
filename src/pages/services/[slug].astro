@@ -1,5 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Pic from '../../components/Pic.astro'; import Faq from '../../components/Faq.astro'; import Close from '../../components/Close.astro';
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Pic from '../../components/Pic.astro'; import Faq from '../../components/Faq.astro'; import Close from '../../components/Close.astro'; import TileIdeas from '../../components/TileIdeas.astro';
 import { services } from '../../data/site'; import { content } from '../../data/content'; import { faq, service } from '../../data/schema';
 export const getStaticPaths = () => services.map(s => ({ params: { slug: s.slug }, props: { s } }));
 const { s } = Astro.props; const c = content[s.slug]; const path = `/services/${s.slug}/`;
@@ -10,6 +10,7 @@ const alt = s.slug.startsWith('floor') ? { name: 'herring', alt: 'Wood-finish pl
   <Head h1={c.h1} lead={c.lead} crumbs={crumbs} />
   <figure class="wrap"><div class="wide"><Pic name={s.img} alt={s.alt} eager sizes="94vw" /></div><figcaption>3D visualisation</figcaption></figure>
   <section class="sec wrap"><div class="grid"><h2 style="grid-column:1/-1;margin-bottom:clamp(32px,4vw,64px)">What is covered</h2></div><div class="pts">{c.includes.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}</div></section>
+  {s.slug.startsWith('bath') && <TileIdeas />}
   <section class="sec white"><div class="wrap split" style="align-items:start"><h2>{c.checkTitle}</h2><ol class="steps">{c.checks.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol></div></section>
   <section class="sec wrap"><div class="split" style="align-items:start"><div class="prose" set:html={c.body.replace('<h2>', '<h2 style="margin-top:0">')} /><div>{alt ? <figure><div class="set"><Pic name={alt.name} alt={alt.alt} sizes="(min-width:860px) 46vw, 92vw" /></div><figcaption>3D visualisation of wood-finish tiles in herringbone</figcaption></figure> : <a class="out" href={c.tool[1]} style="display:block;text-decoration:none"><h2 style="font-size:clamp(28px,2.8vw,44px)">{c.tool[0]}</h2><p class="soft" style="margin-top:14px">Free to use, no sign-up.</p></a>}</div></div></section>
   <section class="sec white"><div class="wrap split" style="align-items:start"><h2>Questions people ask</h2><Faq items={c.faqs} /></div></section>

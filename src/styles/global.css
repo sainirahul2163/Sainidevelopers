@@ -127,8 +127,8 @@ p{margin:0;text-wrap:pretty}
 .lay li.on{border-color:var(--snap)}
 @media(max-width:860px){.lay{height:260svh}.lay .pin{grid-template-columns:1fr;align-content:center;gap:6px;padding-block:var(--head) 64px}.lay .pic{order:0;max-width:min(100%,44svh);margin-inline:auto;width:100%}.lay h2{font-size:28px}.lay ol{margin-top:12px}.lay li{padding:5px 0 5px 16px}.lay li b{font-size:16px}.lay li span{display:none}.lay li.on span{display:block;font-size:15px;line-height:1.4}}
 /* before / after */
-.ba{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;--x:48%}
-.ba img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ba{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;--x:36%}
+.ba img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .ba .old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .ba .old img{height:100%}
 .ba .tg{position:absolute;left:14px;top:14px;background:rgba(14,14,13,.72);color:#fff;font-weight:560;font-size:15px;line-height:1;padding:9px 12px;pointer-events:none}.ba .tg.r{left:auto;right:14px;background:#fff;color:var(--ink)}
@@ -136,7 +136,9 @@ p{margin:0;text-wrap:pretty}
 .ba .bar2{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
 .ba .bar2::after{content:'';position:absolute;top:50%;left:50%;width:54px;height:54px;transform:translate(-50%,-50%);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='%231b45d1' stroke-width='3'%3E%3Cpath d='M21 18l-9 9 9 9M33 18l9 9-9 9'/%3E%3C/svg%3E")}
 .ba input:focus-visible~.bar2{outline:3px solid var(--snap);outline-offset:3px}
-@media(min-width:981px){.ba.w img{aspect-ratio:16/9;object-position:50% 62%}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px)}@media(max-width:700px){.pair{grid-template-columns:1fr;gap:40px}}
+.ideas ul{list-style:none;padding:0;margin:28px 0 0;columns:2;column-gap:32px}.ideas li{padding:11px 0;border-top:1px solid var(--joint);break-inside:avoid}
+.vid{position:relative;aspect-ratio:9/16;max-height:min(86svh,860px);margin-inline:auto;overflow:hidden;background:#0a0b0c}.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vid video{opacity:0;transition:opacity .5s}.vid video.on{opacity:1}.vid .pp{top:auto;bottom:14px;right:14px}.ideas figure{width:fit-content;max-width:100%;margin-inline:auto}.vid{width:min(100%,calc(min(86svh,860px)*9/16))}.ideas figcaption{text-align:center}
 figure{margin:0}
 figcaption{font-size:15px;color:var(--soft);margin-top:12px}
 /* image that lays itself */

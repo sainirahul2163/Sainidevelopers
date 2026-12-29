@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'; import Pic from '../components/Pic.astro'; import Faq from '../components/Faq.astro'; import Close from '../components/Close.astro'; import Mini from '../components/MiniCalc.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
+import TileIdeas from '../components/TileIdeas.astro';
 import { site, services, projects, areas, wa } from '../data/site'; import { faq } from '../data/schema';
 const qs: [string, string][] = [
   ['Which areas do you work in?', 'Pune and Pimpri-Chinchwad (PCMC). All our work has been in Pune, with a few projects in Mumbai.'],
@@ -57,10 +58,12 @@ const p = projects[0];
   </div></section>
 
   <section class="sec white"><div class="wrap split">
-    <figure><BeforeAfter room="hall" sizes="(min-width:860px) 46vw, 92vw" /></figure>
+    <figure><BeforeAfter room="bathroom" /></figure>
     <div><h2>Your whole flat, retiled in one go</h2><p class="lead" style="margin-top:22px">Floors, bathrooms, kitchen, balconies and skirting, done together by one team. We take full flats of {site.renovationMin} sq ft and above in Pune and PCMC.</p>
       <div class="btns" style="margin-top:32px"><a class="btn" href="/tile-renovation-pune-pcmc/">See how renovation works</a><a class="btn line" href="/tools/renovation-cost-estimator/">Estimate the cost</a></div></div>
   </div></section>
+
+  <TileIdeas />
 
   <Mini />
 

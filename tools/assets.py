@@ -7,8 +7,11 @@ for n in ('kitchen','granite','lobby','herring'):
     f=f'{R}out/s/{n}.png'; f=f if os.path.exists(f) else f'{R}out/t/{n}.png'
     im=Image.open(f).convert("RGB")
     jpgw(im,f'{P}img/{n}-1440.webp',1440,80); jpgw(im,f'{P}img/{n}-720.webp',720,76)
-# renovation slider rooms
-for a,b in (('hall_new','hall'),('hall_old','hall_old'),('bath_new','bath'),('bath_old','bath_old')):
+# before and after rooms
+for a,b in (('bath_new','bathroom'),('bath_old','bathroom-old'),('kitchen_new','kitchen'),('kitchen_old','kitchen-old')):
+    im=Image.open(f'{R}out/rr/{a}.png').convert('RGB')
+    for w,q in ((1200,80),(600,76)): im.resize((w,w*5//4),Image.LANCZOS).save(f'{P}img/{b}-{w}.webp',quality=q,method=6)
+for a,b in (('bath_new','bath'),('bath_old','bath_old')):
     im=Image.open(f'{R}out/ff/{a}.png'); jpgw(im,f'{P}img/{b}-1440.webp',1440,80); jpgw(im,f'{P}img/{b}-720.webp',720,76)
 import json,shutil
 # use every frame when all are rendered, else every 2nd; seq.json lists the frames in use

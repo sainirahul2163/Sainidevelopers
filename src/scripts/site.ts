@@ -31,7 +31,26 @@ if (!calm && 'IntersectionObserver' in window) {
     if (b.getBoundingClientRect().top > innerHeight * .8) { b.classList.add('wait'); io.observe(b); }
   });
 }
-document.querySelectorAll<HTMLElement>('.ba').forEach(b => b.querySelector('input')!.addEventListener('input', e => b.style.setProperty('--x', (e.target as HTMLInputElement).value + '%')));
+// Before and after: when it comes into view the old tiles sweep away once, then the slider rests with most of the new room in view. A touch takes over at any time.
+document.querySelectorAll<HTMLElement>('.ba').forEach(b => {
+  const r = b.querySelector('input')!, set = (v: number) => b.style.setProperty('--x', v + '%'); let id = 0, busy = false;
+  const stop = () => { cancelAnimationFrame(id); busy = false; };
+  r.addEventListener('input', () => { stop(); io?.disconnect(); set(+r.value); });
+  r.addEventListener('pointerdown', () => { stop(); io?.disconnect(); });
+  const steps: [number, number, number][] = [[0, 700, 97], [700, 2700, 3], [2700, 3700, 3], [3700, 4800, 36]], ease = (t: number) => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+  const play = () => { if (busy) return; busy = true; let t0 = 0; const f = (t: number) => { t0 ||= t; const e = t - t0; let from = 97; for (const [a, z, to] of steps) { if (e < z) { set(from + (to - from) * ease(Math.max(0, e - a) / (z - a))); break; } from = to; } if (e < 4800) id = requestAnimationFrame(f); else { set(36); r.value = '36'; busy = false; } }; id = requestAnimationFrame(f); };
+  const io = calm ? null : new IntersectionObserver(e => { if (e[0].isIntersecting) play(); else if (busy) { stop(); set(36); } }, { threshold: .6 });
+  io?.observe(b);
+});
+// Films further down the page: loaded when near, played only while in view, always with a pause button.
+document.querySelectorAll<HTMLVideoElement>('video.lazy').forEach(v => {
+  const b = v.parentElement!.querySelector<HTMLButtonElement>('.pp')!, c = (navigator as any).connection, wait = calm || c?.saveData;
+  const load = () => { if (!v.src) { v.muted = true; v.src = v.dataset.src!; v.addEventListener('playing', () => v.classList.add('on'), { once: true }); } };
+  const label = (off: boolean) => { b.classList.toggle('off', off); b.setAttribute('aria-label', off ? 'Play the film' : 'Pause the film'); };
+  b.hidden = false; label(wait);
+  new IntersectionObserver(e => { if (b.classList.contains('off')) return; if (e[0].isIntersecting) { load(); v.play().catch(() => {}); } else v.pause(); }, { rootMargin: '25% 0px' }).observe(v);
+  b.addEventListener('click', () => { const off = !b.classList.contains('off'); label(off); if (off) v.pause(); else { load(); v.play().catch(() => {}); } });
+});
 document.querySelectorAll<HTMLDetailsElement>('.menu').forEach(d => d.addEventListener('click', e => { if ((e.target as HTMLElement).closest('div a')) d.open = false; }));
 
 // Enquiry form: builds a WhatsApp message, nothing is stored on the site.

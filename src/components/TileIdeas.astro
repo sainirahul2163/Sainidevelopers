@@ -1,0 +1,11 @@
+---
+// One shower, many tiles: a silent looping film of design ideas. It is not finished work, and the caption says so.
+import { wa } from '../data/site';
+const looks = ['Patterned Moroccan style', 'Fish scale', 'Stacked bricks', 'White marble look', 'Dark stone', 'Terrazzo', 'Leaf print'];
+---
+<section class="sec dark ideas"><div class="wrap split">
+  <div><h2>One shower wall, many tiles</h2><p class="lead" style="margin-top:22px">The front wall is the first thing you see in a bathroom. Watch the same shower change with nothing but its tiles.</p>
+    <ul>{looks.map(l => <li>{l}</li>)}</ul>
+    <div class="btns" style="margin-top:32px"><a class="btn" href={wa('Hello Saini Developers, I saw the shower wall tile ideas on your website and want something like this.')} target="_blank" rel="noopener">Ask about a wall like this</a></div></div>
+  <figure><div class="vid"><img src="/video/tile-ideas.webp" width="720" height="1280" alt="A walk-in shower with a patterned tile wall, black fittings and pale side walls" loading="lazy" decoding="async"><video class="lazy" muted loop playsinline preload="none" data-src="/video/tile-ideas.mp4" aria-hidden="true" tabindex="-1"></video><button class="pp" type="button" aria-label="Pause the film" hidden><i></i></button></div><figcaption>Design ideas, not photos of finished jobs.</figcaption></figure>
+</div></section>
