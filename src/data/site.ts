@@ -24,7 +24,7 @@ export const projects = [
 ];
 export const services = [
   { slug: 'floor-tile-fitting-pune', name: 'Floor tiles', img: 'floor', short: 'Vitrified, porcelain and large-format floors, wood-finish planks and skirting.', alt: 'Large marble-look porcelain floor tiles in a sunlit room' },
-  { slug: 'bathroom-tile-work-pune', name: 'Bathroom tiles', img: 'bath', short: 'Wall and floor tiling with falls to the drain, niches and mitred corners.', alt: 'Bathroom with green vertical wall tiles and a terrazzo floor' },
+  { slug: 'bathroom-tile-work-pune', name: 'Bathroom tiles', img: 'bath', short: 'Wall and floor tiling with falls to the drain, niches and mitred corners.', alt: 'Bathroom with large stone-look tiles and marble-look slabs behind a fluted wood basin unit' },
   { slug: 'kitchen-tiles-granite-platform-pune', name: 'Kitchens', img: 'kitchen', short: 'Granite platforms, sink cut-outs, and the tiled wall behind them.', alt: 'Kitchen with a black granite platform and handmade-look wall tiles' },
   { slug: 'granite-work-pune', name: 'Granite', img: 'granite', short: 'Platforms, stairs, thresholds, window sills and counters.', alt: 'Close view of a black granite platform edge and sink' },
   { slug: 'marble-flooring-pune', name: 'Marble', img: 'lobby', short: 'Marble floors, borders and staircases for homes and lobbies.', alt: 'Marble lobby floor with a green border leading to a staircase' },

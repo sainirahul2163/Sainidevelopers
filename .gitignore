@@ -4,6 +4,8 @@ dist/
 preview/
 render/out/
 render/tex/
+render/tex3/
+render/tex3_sheet.jpg
 __pycache__/
 *.log
 .env

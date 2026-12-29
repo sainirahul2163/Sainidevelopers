@@ -1,0 +1,12 @@
+---
+// Before and after slider. Both sides are 3D renders of the same room (render/flat.py), so the caption has to say so.
+import Pic from './Pic.astro';
+interface Props { room: 'hall' | 'bath'; sizes?: string; eager?: boolean; wide?: boolean }
+const { room, sizes = '94vw', eager = false, wide = false } = Astro.props;
+const R = {
+  hall: { name: 'living room', now: 'The same living room with large glossy marble-look floor tiles and a tiled TV wall', was: 'An old living room with small printed beige tiles, dark joints and one tile that does not match' },
+  bath: { name: 'bathroom', now: 'The same bathroom with large stone-look tiles and marble-look slabs behind the basin and shower', was: 'An old bathroom with brown and cream printed tiles, flower tiles, border strips and one missing tile' },
+}[room];
+---
+<div class:list={['ba', { w: wide }]}><Pic name={room} alt={R.now} sizes={sizes} eager={eager} /><div class="old"><Pic name={`${room}_old`} alt={R.was} sizes={sizes} eager={eager} /></div><b class="tg" aria-hidden="true">Before</b><b class="tg r" aria-hidden="true">After</b><input type="range" min="2" max="98" value="48" aria-label={`Slide between the old and the new ${R.name}`}><span class="bar2"></span></div>
+<figcaption>3D visualisation of one {R.name}, before and after. Drag to compare.</figcaption>

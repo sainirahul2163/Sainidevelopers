@@ -29,6 +29,7 @@ Any static host works (Vercel, Netlify, Cloudflare Pages). Build command `npm ru
 | Google search data (schema) | `src/data/schema.ts` |
 | Home page | `src/pages/index.astro` |
 | Colours, type, layout | `src/styles/global.css` |
+| Before and after slider | `src/components/BeforeAfter.astro`, pictures `hall`, `hall_old`, `bath`, `bath_old` in `public/img` |
 | Home page film | `public/video/` |
 
 - **Office address:** fill in `address` in `src/data/site.ts`. It then shows on the contact page, in the footer and in the search data.

@@ -3,11 +3,13 @@ import os,glob
 from PIL import Image,ImageEnhance
 S=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R=S+'/render/'; P=S+'/public/'
 def jpgw(im,p,w,q): im=im.convert('RGB'); im.resize((w,round(im.height*w/im.width)),Image.LANCZOS).save(p,quality=q,method=6)
-for n in ('bath','bath_old','kitchen','granite','lobby','herring'):
+for n in ('kitchen','granite','lobby','herring'):
     f=f'{R}out/s/{n}.png'; f=f if os.path.exists(f) else f'{R}out/t/{n}.png'
     im=Image.open(f).convert("RGB")
-    if n in("bath","bath_old"): im=ImageEnhance.Contrast(ImageEnhance.Brightness(im).enhance(1.10)).enhance(1.07)
     jpgw(im,f'{P}img/{n}-1440.webp',1440,80); jpgw(im,f'{P}img/{n}-720.webp',720,76)
+# renovation slider rooms
+for a,b in (('hall_new','hall'),('hall_old','hall_old'),('bath_new','bath'),('bath_old','bath_old')):
+    im=Image.open(f'{R}out/ff/{a}.png'); jpgw(im,f'{P}img/{b}-1440.webp',1440,80); jpgw(im,f'{P}img/{b}-720.webp',720,76)
 import json,shutil
 # use every frame when all are rendered, else every 2nd; seq.json lists the frames in use
 N={}
