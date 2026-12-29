@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Faq from '../../components/Faq.astro'; import Close from '../../components/Close.astro'; import { faq, app } from '../../data/schema';
+const path = '/tools/granite-platform-calculator/', desc = 'Kitchen granite platform calculator. Pick straight, L, U or parallel, enter the lengths, and get square feet of granite, running feet of edge and dado tile area.';
+const crumbs: [string, string][] = [['Tools', '/tools/'], ['Granite platform calculator', path]];
+const qs: [string, string][] = [
+  ['How is a granite kitchen platform measured?', 'By area in square feet for the stone, and by running feet for the front edge finish and the back skirting. Corners on L and U shapes are counted once.'],
+  ['Is the sink cut-out deducted?', 'Usually not. The stone is cut from the slab and cannot be used elsewhere, so most suppliers charge the full area.'],
+  ['How much extra granite should I allow?', 'About 10 to 15% over the platform area, because slabs have to be cut around flaws and joints. The final figure depends on the slab size.'],
+];
+---
+<Base title="Kitchen Granite Platform Calculator in Sq Ft (L, U, Straight)" description={desc} crumbs={crumbs} schema={[faq(qs), app('Granite platform calculator', desc, path)]}>
+  <Head h1="Granite platform calculator" lead="Choose the shape of your kitchen and type in the wall lengths." crumbs={crumbs} />
+  <section class="wrap" style="padding-bottom:var(--sec)"><div class="tool" id="gp">
+    <form class="fs" onsubmit="return false">
+      <div><span class="lab">Shape</span><div class="seg">{[['s', 'Straight'], ['l', 'L shape'], ['u', 'U shape'], ['p', 'Parallel']].map(([v, n]) => <><input type="radio" name="sh" id={'g-' + v} value={v} checked={v === 'l'}><label for={'g-' + v}>{n}</label></>)}</div></div>
+      <div class="f2"><div><label for="a">Side A in ft</label><input id="a" type="number" min="1" max="40" step="any" value="10" inputmode="decimal"></div><div id="fb"><label for="b">Side B in ft</label><input id="b" type="number" min="1" max="40" step="any" value="7" inputmode="decimal"></div></div>
+      <div class="f2"><div id="fc"><label for="c">Side C in ft</label><input id="c" type="number" min="1" max="40" step="any" value="7" inputmode="decimal"></div><div><label for="d">Depth in inches</label><input id="d" type="number" min="12" max="48" step="any" value="25" inputmode="decimal"></div></div>
+      <div class="f2"><div><label for="h">Dado tile height in inches</label><input id="h" type="number" min="0" max="96" step="any" value="24" inputmode="decimal"></div><div><label for="x">Extra stone</label><select id="x"><option value="10">10%</option><option value="12" selected>12%</option><option value="15">15%</option></select></div></div>
+    </form>
+    <div class="out" aria-live="polite"><svg id="pl" viewBox="0 0 640 380" role="img" aria-label="Plan of the platform" style="width:100%;height:auto;margin-bottom:28px"></svg><p class="soft">Granite to buy</p><p class="big"><span id="o">0</span> sq ft</p><dl class="rows" id="rows"></dl></div>
+  </div></section>
+  <section class="sec white"><div class="wrap split" style="align-items:start"><h2>Measuring stone</h2><Faq items={qs} /></div></section>
+  <Close title="Need it cut and fixed?" kind="Granite or marble work" text="Send the shape, the lengths and a photo of the kitchen." />
+</Base>
+<script>
+  const $ = (i: string) => document.getElementById(i) as HTMLInputElement, v = (i: string) => Math.max(0, +$(i).value || 0);
+  const f = (n: number, d = 1) => n.toLocaleString('en-IN', { maximumFractionDigits: d });
+  function go() {
+    const s = (document.querySelector('[name=sh]:checked') as HTMLInputElement).value, d = v('d') / 12, a = v('a'), b = s === 's' ? 0 : v('b'), c = s === 'u' ? v('c') : 0;
+    ($('fb') as HTMLElement).style.display = s === 's' ? 'none' : ''; ($('fc') as HTMLElement).style.display = s === 'u' ? '' : 'none';
+    // corners are shared: B and C start after side A's depth
+    const run = s === 'p' ? a + b : a + Math.max(0, b - (b ? d : 0)) + Math.max(0, c - (c ? d : 0)), sq = run * d;
+    const edge = s === 's' ? a : s === 'p' ? a + b : s === 'l' ? Math.max(0, a - d) + Math.max(0, b - d) : Math.max(0, a - 2 * d) + Math.max(0, b - d) + Math.max(0, c - d), wall = s === 's' ? a : s === 'p' ? a + b : a + b + c;
+    $('o').textContent = f(sq * (1 + v('x') / 100));
+    const rows: [string, string][] = [['Platform area', `${f(sq)} sq ft`], ['Front edge', `${f(edge)} running ft`], ['Along the wall', `${f(wall)} running ft`], ['Dado tiles', `${f(wall * v('h') / 12)} sq ft`]];
+    $('rows').replaceChildren(...rows.map(([p, q]) => { const e = document.createElement('div'), x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = p; y.textContent = q; e.append(x, y); return e; }));
+    const gap = 4, hh = s === 's' ? d : s === 'p' ? d * 2 + gap : Math.max(b, c, d), k = Math.min(560 / Math.max(a, s === 'p' ? b : 0, 1), 300 / hh), W = a * k, x0 = (640 - Math.max(W, s === 'p' ? b * k : 0)) / 2, y0 = (380 - hh * k) / 2 + 8, D = d * k;
+    const R = (x: number, y: number, w: number, h: number) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" fill="url(#gx)"/>`, T = (x: number, y: number, t: string, r = 0) => `<text x="${x}" y="${y}" fill="#fff" font-size="17" text-anchor="middle" ${r ? `transform="rotate(${r} ${x} ${y})"` : ''}>${t}</text>`;
+    let g = R(x0, y0, W, D) + T(x0 + W / 2, y0 - 12, `A ${f(a)} ft`);
+    if (s === 'p') g += R(x0, y0 + (d + gap) * k, b * k, D) + T(x0 + b * k / 2, y0 + (2 * d + gap) * k + 22, `B ${f(b)} ft`);
+    if (s === 'l' || s === 'u') g += R(x0, y0 + D, D, (b - d) * k) + T(x0 - 14, y0 + b * k / 2, `B ${f(b)} ft`, -90);
+    if (s === 'u') g += R(x0 + W - D, y0 + D, D, (c - d) * k) + T(x0 + W + 22, y0 + c * k / 2, `C ${f(c)} ft`, -90);
+    document.getElementById('pl')!.innerHTML = `<defs><pattern id="gx" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#4b5356"/><path d="M4 5h2M15 3h1M10 12h2M20 16h2M5 19h1M14 21h2" stroke="#c9b48a" stroke-width="1.6"/></pattern></defs>${g}`;
+  }
+  document.querySelectorAll('#gp input,#gp select').forEach(e => e.addEventListener('input', go)); go();
+</script>

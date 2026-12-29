@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Close from '../../components/Close.astro'; import { guides } from '../../data/guides';
+---
+<Base title="Tile & Flooring Guides for Pune Homes | Saini Developers" description="Plain guides on tile renovation cost in Pune, tiling over old tiles, and choosing between vitrified tile, granite and marble." crumbs={[['Guides', '/guides/']]}>
+  <Head h1="Guides for people about to tile" crumbs={[['Guides', '/guides/']]} />
+  <section class="wrap" style="padding-bottom:var(--sec)"><ul class="links">{guides.map(g => <li><a href={`/guides/${g.slug}/`}><h2 style="font-size:clamp(22px,2.1vw,34px)">{g.h1}</h2><span>{g.lead}</span></a></li>)}</ul></section><Close />
+</Base>

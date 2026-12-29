@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Faq from '../../components/Faq.astro'; import Close from '../../components/Close.astro'; import { faq, app } from '../../data/schema'; import { site } from '../../data/site';
+const path = '/tools/renovation-cost-estimator/', desc = 'Estimate the cost of retiling a full flat in Pune or PCMC. Uses published 2026 market rates for removal, laying, adhesive, skirting and granite.';
+const crumbs: [string, string][] = [['Tools', '/tools/'], ['Renovation cost estimator', path]];
+const qs: [string, string][] = [
+  ['Is this your quotation?', 'No. It is a market range built from rates published for 2026. Our quotation comes after we have seen the flat.'],
+  ['What is left out?', 'Debris transport, waterproofing, plumbing changes, floor levelling, new doors or door cutting, society charges and tax. Ask for each of these in any quotation you compare.'],
+  ['Where do the rates come from?', 'Laying and granite rates are from <a href="https://www.studiomatrx.org/guides/flooring-cost-pune">Studio Matrx, Pune flooring costs</a>, June 2026. Removal, wall tiling, large-format, adhesive and skirting rates are from <a href="https://gharkabudget.com/articles/tile-laying-cost-per-sqft-2026/">Ghar Ka Budget</a>, updated November 2026.'],
+];
+---
+<Base title="Tile Renovation Cost Calculator for Pune Flats (2026 Rates)" description={desc} crumbs={crumbs} schema={[faq(qs), app('Renovation cost estimator', desc, path)]}>
+  <Head h1="Renovation cost estimator" lead="A market range for retiling a full flat in Pune, part by part." crumbs={crumbs} />
+  <section class="wrap" style="padding-bottom:var(--sec)"><div class="tool" id="ce">
+    <form class="fs" onsubmit="return false">
+      <div class="f2"><div><label for="area">Carpet area in sq ft</label><input id="area" type="number" min="100" max="20000" value="1000" inputmode="numeric"><p class="hint" id="min"></p></div><div><label for="bath">Bathrooms</label><select id="bath"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div></div>
+      <div><span class="lab">Floor tile</span><div class="seg"><input type="radio" name="ft" id="ft-s" value="std" checked><label for="ft-s">Up to 800 × 800 mm</label><input type="radio" name="ft" id="ft-l" value="big"><label for="ft-l">600 × 1200 mm or larger</label></div></div>
+      <div class="f2"><div><label for="tp">Floor tile price, ₹ per sq ft</label><input id="tp" type="number" min="10" max="2000" value="75" inputmode="numeric"></div><div><label for="wp">Wall tile price, ₹ per sq ft</label><input id="wp" type="number" min="10" max="2000" value="60" inputmode="numeric"></div></div>
+      <div class="f2"><div><label for="ba">Wall tiles in each bathroom, sq ft</label><input id="ba" type="number" min="0" max="900" value="200" inputmode="numeric"></div><div><label for="gr">Kitchen granite, sq ft</label><input id="gr" type="number" min="0" max="300" value="35" inputmode="numeric"></div></div>
+      <label class="chk"><input type="checkbox" id="rm" checked>Remove the old floor and wall tiles</label>
+    </form>
+    <div class="out" aria-live="polite"><p class="soft">Market range</p><p class="big" style="font-size:clamp(34px,4vw,62px)" id="tot"></p><p class="soft" id="psf" style="margin-top:10px"></p><dl class="rows" id="rows"></dl><p class="hint" style="margin-top:18px">Published market rates for 2026, not a quotation from Saini Developers. Excludes debris transport, waterproofing, plumbing, levelling and tax.</p></div>
+  </div></section>
+  <section class="sec white"><div class="wrap split" style="align-items:start"><h2>About these figures</h2><Faq items={qs} /></div></section>
+  <Close title="Get a real price for your flat" kind="Full-flat tile renovation" text={`Send the area, the building and a few photos. We take full flats of ${site.renovationMin} sq ft and above.`} />
+</Base>
+<script>
+  const $ = (i: string) => document.getElementById(i) as HTMLInputElement, v = (i: string) => Math.max(0, +$(i).value || 0);
+  const inr = (n: number) => '₹' + (Math.round(n / 100) * 100).toLocaleString('en-IN');
+  const lakh = (n: number) => n >= 1e5 ? `₹${(n / 1e5).toFixed(2)} lakh` : inr(n);
+  // [low, high] in rupees per sq ft unless noted. Sources are listed on the page.
+  const R = { remove: [12, 25], layStd: [28, 42], layBig: [60, 120], wall: [35, 60], glueStd: [8, 15], glueBig: [15, 35], skirt: [15, 30], granite: [130, 320] };
+  function go() {
+    const a = v('area'), big = ($('ft-l') as HTMLInputElement).checked, w = v('bath') * v('ba'), sk = a * .35, lay = big ? R.layBig : R.layStd, gl = big ? R.glueBig : R.glueStd, ex = big ? [1.1, 1.15] : [1.05, 1.08], out: [string, number, number][] = [];
+    if ($('rm').checked) out.push(['Removing old tiles', (a + w) * R.remove[0], (a + w) * R.remove[1]]);
+    out.push(['Floor tiles', a * v('tp') * ex[0], a * v('tp') * ex[1]], ['Laying the floor', a * lay[0], a * lay[1]]);
+    if (w) out.push(['Bathroom wall tiles', w * v('wp') * 1.05, w * v('wp') * 1.08], ['Laying the walls', w * R.wall[0], w * R.wall[1]]);
+    out.push(['Adhesive and grout', a * gl[0] + w * R.glueStd[0], a * gl[1] + w * R.glueStd[1]], [`Skirting, about ${Math.round(sk)} ft`, sk * R.skirt[0], sk * R.skirt[1]]);
+    if (v('gr')) out.push(['Kitchen granite, fixed', v('gr') * R.granite[0], v('gr') * R.granite[1]]);
+    const lo = out.reduce((s, x) => s + x[1], 0), hi = out.reduce((s, x) => s + x[2], 0);
+    $('tot').textContent = `${lakh(lo)} to ${lakh(hi)}`; $('psf').textContent = a ? `₹${Math.round(lo / a)} to ₹${Math.round(hi / a)} per sq ft of carpet area` : '';
+    $('min').textContent = a && a < 800 ? 'We take full flats of 800 sq ft and above.' : '';
+    $('rows').replaceChildren(...out.map(([t, l, h]) => { const d = document.createElement('div'), x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = t; y.textContent = `${inr(l)} to ${inr(h)}`; d.append(x, y); return d; }));
+  }
+  document.querySelectorAll('#ce input,#ce select').forEach(e => e.addEventListener('input', go)); go();
+</script>

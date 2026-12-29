@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro'; import Pic from '../components/Pic.astro'; import Faq from '../components/Faq.astro'; import Close from '../components/Close.astro'; import Mini from '../components/MiniCalc.astro';
+import { site, services, projects, areas, wa } from '../data/site'; import { faq } from '../data/schema';
+const qs: [string, string][] = [
+  ['Which areas do you work in?', 'Pune and Pimpri-Chinchwad (PCMC). All our work has been in Pune, with a few projects in Mumbai.'],
+  ['Do you take single bathrooms or small repairs?', `Not as separate renovation jobs. For homeowners we take full flats of ${site.renovationMin} sq ft and above, and the bathrooms and kitchen are part of that.`],
+  ['Do you supply the tiles or only fit them?', 'Tell us which way you want to work when you enquire, and the quotation will say clearly what is included. The <a href="/tools/tile-calculator/">tile calculator</a> gives you the quantity to buy if you are choosing tiles yourself.'],
+  ['What do you need to give a price?', 'The location, the carpet area, what is on the floor now, and the tile size you have in mind. For a building, send the drawings and the tile schedule.'],
+  ['Do you do granite and marble as well as tiles?', 'Yes. Kitchen platforms, stairs, thresholds, counters and marble floors are part of our regular work.'],
+];
+const layers = [
+  ['Tile and joint', 'An even gap on every side, filled with grout. The gap lets the floor move without lifting.'],
+  ['Adhesive, combed', 'Ridges in one direction, so air escapes and the tile beds fully. Voids here are what sound hollow later.'],
+  ['Screed', 'Brought to level first. Tile follows whatever is under it.'],
+  ['Waterproof coat', 'For bathrooms, balconies and terraces, before any tile goes down.'],
+  ['Slab', 'Checked for level, cracks and damp before work starts.'],
+];
+const p = projects[0];
+---
+<Base hero title="Tile Contractor in Pune & PCMC | Saini Developers" description="Tile, granite and marble contractors in Pune with 30+ years of work, a team of 60+ and 100+ completed projects. For builders, and full-flat tile renovation from 800 sq ft." schema={[faq(qs)]}>
+  <Fragment slot="head">
+    <link rel="preload" as="image" href="/video/hero-m.webp" type="image/webp" media="(max-width:760px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/video/hero.webp" type="image/webp" media="(min-width:761px)" fetchpriority="high">
+  </Fragment>
+  <section class="hero dark">
+    <div class="film"><picture><source media="(max-width:760px)" srcset="/video/hero-m.webp" width="680" height="810"><img src="/video/hero.webp" width="1440" height="810" alt="Close view of adhesive being combed into even ridges with a notched trowel" fetchpriority="high"></picture>
+      <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/video/hero.mp4" data-small="/video/hero-m.mp4"></video></div>
+    <div class="wrap in"><h1>Tile, granite and marble contractors in Pune</h1>
+      <div><p class="lead">30+ years of laying floors, walls, kitchens and stone for Pune’s builders. Now taking full-flat tile renovations too.</p>
+      <div class="btns"><a class="btn" href="/tile-renovation-pune-pcmc/">Renovate a flat</a><a class="btn line" href="/tile-contractor-for-builders-pune/">Tile a building</a></div></div></div>
+    <button class="pp" type="button" aria-label="Pause the video" hidden><i></i></button>
+  </section>
+
+  <section class="sec"><div class="wrap">
+    <p class="say">Saini Developers is a family tile contracting business. Our team of {site.team} people has completed {site.projects} projects across Pune, and a few in Mumbai, working in ceramic, vitrified, granite and marble.</p>
+    <p class="lead" style="margin-top:clamp(48px,6vw,104px)">Builders we have worked with</p>
+    <div class="cells">{site.builders.map(b => <span>{b}</span>)}</div>
+  </div></section>
+
+  <section style="padding-bottom:clamp(40px,4vw,72px)"><div class="wrap">
+    <figure><div class="set wide"><Pic name={p.img} alt={p.alt} sizes="94vw" /></div>
+    <figcaption>{p.credit}</figcaption></figure>
+    <div class="split" style="margin-top:clamp(24px,3vw,48px);align-items:start"><h2>{p.name}</h2><div><p class="lead">A project we have worked on for {p.builder}, in {p.place}.</p><p style="margin-top:20px"><a class="more" href="/projects/">Our projects</a></p></div></div>
+  </div></section>
+
+  <div class="ground" aria-hidden="true">{Array.from({ length: 36 }).map(() => <i></i>)}</div>
+  <section class="dark" style="padding-block:clamp(40px,5vw,88px) var(--sec)"><div class="wrap">
+    <div class="svc"><div><h2>What we lay</h2><p class="lead" style="margin-top:20px">One contractor for every hard surface in the building.</p>
+      <ol>{services.map(s => <li data-img={`/img/${s.img}-1440.webp`}><a href={`/services/${s.slug}/`}><h3>{s.name}</h3><p>{s.short}</p><Pic name={s.img} alt={s.alt} sizes="92vw" /></a></li>)}</ol></div>
+      <div><div class="panel" aria-hidden="true"></div></div></div>
+  </div></section>
+
+  <section class="lay"><div class="pin wrap">
+    <div class="pic"><canvas role="img" aria-label="A floor taken apart into slab, waterproof coat, screed, adhesive and tile, then put back together"></canvas><noscript><img src="/seq/l/00.webp" alt="Layers of a tiled floor" width="900" height="820"></noscript></div>
+    <div><h2>A good floor is decided before the tile</h2><ol>{layers.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol></div>
+  </div></section>
+
+  <section class="sec white"><div class="wrap split">
+    <figure><div class="ba"><Pic name="bath" alt="The same bathroom retiled in green wall tiles and terrazzo" sizes="(min-width:860px) 46vw, 92vw" /><div class="old"><Pic name="bath_old" alt="An old bathroom with small cream tiles, dark joints and missing pieces" sizes="(min-width:860px) 46vw, 92vw" /></div><input type="range" min="2" max="98" value="52" aria-label="Slide between the old and the new bathroom"><span class="bar2"></span></div><figcaption>3D visualisation of one bathroom, before and after. Drag to compare.</figcaption></figure>
+    <div><h2>Your whole flat, retiled in one go</h2><p class="lead" style="margin-top:22px">Floors, bathrooms, kitchen, balconies and skirting, done together by one team. We take full flats of {site.renovationMin} sq ft and above in Pune and PCMC.</p>
+      <div class="btns" style="margin-top:32px"><a class="btn" href="/tile-renovation-pune-pcmc/">See how renovation works</a><a class="btn line" href="/tools/renovation-cost-estimator/">Estimate the cost</a></div></div>
+  </div></section>
+
+  <Mini />
+
+  <section class="sec"><div class="wrap split" style="align-items:start"><div><h2>Before you call</h2><p class="lead" style="margin-top:20px">We work across Pune and Pimpri-Chinchwad, from {areas['Pimpri-Chinchwad (PCMC)'].slice(0, 4).join(', ')} to {areas['Pune East'].slice(0, 2).join(' and ')}.</p><p style="margin-top:18px"><a class="more" href="/areas/">Areas we serve</a></p></div><Faq items={qs} /></div></section>
+  <Close />
+</Base>
+<script>import '../scripts/home';</script>

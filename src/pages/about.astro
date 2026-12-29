@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Pic from '../components/Pic.astro'; import Close from '../components/Close.astro'; import { site } from '../data/site';
+---
+<Base title="About Saini Developers | Tile Contractors in Pune" description="Saini Developers is a family tile, granite and marble contracting business in Pune with 30+ years of experience, a team of 60+ and 100+ completed projects." crumbs={[['About', '/about/']]}>
+  <Head h1="A family business that lays floors" crumbs={[['About', '/about/']]} />
+  <figure class="wrap"><div class="wide"><Pic name="floor" alt="Sunlit room with a finished marble-look tile floor" eager sizes="94vw" /></div><figcaption>3D visualisation</figcaption></figure>
+  <section class="sec wrap"><p class="say">For {site.years} years Saini Developers has done one kind of work: tile, granite and marble. We are settled in Pune, and nearly all of our {site.projects} projects are here.</p></section>
+  <section class="sec white"><div class="wrap split" style="align-items:start"><h2>Who does the work</h2><div class="prose"><p>Our team is {site.team} people strong. We take a tile package from the bare slab to the cleaned joint, for apartments, staircases, lobbies and kitchens.</p><p>The builders we have worked with include {site.builders.slice(0, -1).join(', ')} and {site.builders.at(-1)}.</p><p>We are now opening the same work to homeowners, with full-flat tile renovation from {site.renovationMin} sq ft in Pune and PCMC.</p><p>{site.people.map(p => <><a class="more" href={`tel:${p.tel}`}>{p.show}</a> {p.name}<br /></>)}</p></div></div></section>
+  <Close />
+</Base>

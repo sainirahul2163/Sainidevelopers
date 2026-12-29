@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Faq from '../../components/Faq.astro'; import Close from '../../components/Close.astro'; import { faq, app } from '../../data/schema';
+const path = '/tools/tile-calculator/', desc = 'Tile calculator for Indian tile sizes. Enter your rooms in feet or metres to get tiles, boxes, adhesive bags, grout and skirting, with allowance for cuts.';
+const crumbs: [string, string][] = [['Tools', '/tools/'], ['Tile calculator', path]];
+const qs: [string, string][] = [
+  ['How do I calculate tiles for a room?', 'Multiply length by width to get the area, divide by the area of one tile, then add an allowance for cuts. A 14 × 11 ft room is 154 sq ft. A 600 × 1200 mm tile covers 7.75 sq ft, so you need 20 tiles, or 22 with 8% extra.'],
+  ['How much wastage should I add?', 'About 5 to 8% for a straight layout, and 10 to 15% for diagonal or herringbone patterns, large tiles, or rooms with many corners.'],
+  ['How many sq ft does one box of tiles cover?', 'It depends on the size and the brand. A box of four 600 × 600 mm tiles covers 15.5 sq ft. A box of two 600 × 1200 mm tiles also covers 15.5 sq ft. Check the number printed on the box.'],
+  ['How much tile adhesive do I need?', 'Around 4 to 6 kg per square metre for normal floor tiles, more for large tiles or an uneven base. A 20 kg bag covers roughly 35 to 50 sq ft. The packet gives the figure for that product.'],
+];
+---
+<Base title="Tile Calculator in Sq Ft: Tiles, Boxes, Adhesive & Grout" description={desc} crumbs={crumbs} schema={[faq(qs), app('Tile calculator', desc, path)]}>
+  <Head h1="Tile calculator" lead="Add your rooms, pick the tile, and see what to buy." crumbs={crumbs} />
+  <section class="wrap" style="padding-bottom:var(--sec)"><div class="tool" id="tc">
+    <form class="fs" onsubmit="return false">
+      <div><span class="lab">Measure in</span><div class="seg"><input type="radio" name="u" id="u-ft" value="ft" checked><label for="u-ft">Feet</label><input type="radio" name="u" id="u-m" value="m"><label for="u-m">Metres</label></div></div>
+      <div><span class="lab">Rooms</span><div id="rooms" class="fs" style="gap:10px"></div><button type="button" class="btn line" id="add" style="margin-top:12px;min-height:46px">Add a room</button></div>
+      <div class="f2"><div><label for="size">Tile size</label><select id="size"><option value="300x300x9">300 × 300 mm</option><option value="300x450x8">300 × 450 mm wall</option><option value="300x600x9">300 × 600 mm wall</option><option value="600x600x9">600 × 600 mm</option><option value="600x1200x9" selected>600 × 1200 mm</option><option value="800x800x9">800 × 800 mm</option><option value="800x1600x9">800 × 1600 mm</option><option value="1200x1200x9">1200 × 1200 mm</option><option value="200x1200x9">200 × 1200 mm plank</option><option value="c">Other size</option></select></div>
+      <div><label for="box">Tiles in a box</label><input id="box" type="number" min="1" max="60" value="2" inputmode="numeric"></div></div>
+      <div class="f2" id="cust" hidden><div><label for="cw">Tile width in mm</label><input id="cw" type="number" min="20" max="3300" value="400" inputmode="numeric"></div><div><label for="ch">Tile length in mm</label><input id="ch" type="number" min="20" max="3300" value="400" inputmode="numeric"></div></div>
+      <div class="f2"><div><label for="waste">Extra for cuts</label><select id="waste"><option value="5">5%, simple room</option><option value="8" selected>8%, straight layout</option><option value="12">12%, large tiles or many corners</option><option value="15">15%, diagonal or herringbone</option></select></div>
+      <div><label for="joint">Joint width</label><select id="joint"><option value="1.5">1.5 mm</option><option value="2" selected>2 mm</option><option value="3">3 mm</option><option value="5">5 mm</option></select></div></div>
+    </form>
+    <div class="out" aria-live="polite"><p class="soft">Buy</p><p class="big"><span id="o-n">0</span> tiles</p><dl class="rows" id="o-rows"></dl><p class="hint" style="margin-top:18px">Adhesive and grout are estimates for a level base. Buy tiles from one batch and keep a few spare.</p></div>
+  </div></section>
+  <section class="sec white"><div class="wrap split" style="align-items:start"><h2>How the numbers work</h2><Faq items={qs} /></div></section>
+  <Close title="Want us to lay them?" text="Send your room list and the tile you have chosen." />
+</Base>
+<script>
+  const $ = <T extends HTMLElement = HTMLInputElement>(i: string) => document.getElementById(i) as unknown as T;
+  let unit = 'ft'; let rooms = [{ l: 14, w: 11 }, { l: 12, w: 10 }];
+  const boxOf: Record<string, number> = { '300x300x9': 9, '300x450x8': 6, '300x600x9': 5, '600x600x9': 4, '600x1200x9': 2, '800x800x9': 3, '800x1600x9': 2, '1200x1200x9': 1, '200x1200x9': 5 };
+  const f = (n: number, d = 0) => n.toLocaleString('en-IN', { maximumFractionDigits: d });
+  function draw() {
+    const h = $('rooms'); h.replaceChildren(...rooms.map((r, i) => {
+      const d = document.createElement('div'); d.style.cssText = 'display:grid;grid-template-columns:1fr 1fr 48px;gap:10px;align-items:end';
+      (['l', 'w'] as const).forEach(k => { const b = document.createElement('div'), id = `r${i}${k}`; b.innerHTML = `<label for="${id}" style="font-weight:400;font-size:15px;margin-bottom:4px">${k === 'l' ? 'Room ' + (i + 1) + ' length' : 'Width'}</label><input id="${id}" type="number" min="0" step="any" inputmode="decimal">`; const n = b.querySelector('input')!; n.value = String(r[k]); n.addEventListener('input', () => { r[k] = +n.value || 0; calc(); }); d.append(b); });
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', `Remove room ${i + 1}`); x.style.cssText = 'height:54px;background:none;border:1.5px solid #858d8a;font-size:24px;cursor:pointer;color:inherit'; x.disabled = rooms.length < 2; if (x.disabled) x.style.visibility = 'hidden'; x.onclick = () => { rooms.splice(i, 1); draw(); calc(); }; d.append(x); return d; }));
+  }
+  function calc() {
+    const k = unit === 'ft' ? .3048 : 1, m2 = rooms.reduce((a, r) => a + r.l * r.w * k * k, 0), per = rooms.reduce((a, r) => a + 2 * (r.l + r.w) * k, 0);
+    const c = $('size').value === 'c'; $('cust').hidden = !c; const [w, h, t] = c ? [+$('cw').value || 1, +$('ch').value || 1, 9] : $('size').value.split('x').map(Number);
+    const n = Math.ceil(m2 * (1 + +$('waste').value / 100) / (w * h / 1e6) - 1e-9), bx = Math.max(1, +$('box').value || 1), boxes = Math.ceil(n / bx), j = +$('joint').value;
+    const kg = m2 * (Math.max(w, h) >= 1200 ? 6 : Math.max(w, h) >= 600 ? 5 : 4), g = (w + h) / (w * h) * t * j * 1.7 * m2 * 1.1;
+    $('o-n').textContent = f(n);
+    const rows: [string, string][] = [['Floor area', `${f(m2 / .092903, 1)} sq ft (${f(m2, 1)} m²)`], ['Boxes', `${f(boxes)} (${f(boxes * bx)} tiles)`], ['Area you will buy', `${f(boxes * bx * w * h / 92903, 1)} sq ft`], ['Adhesive', `${f(Math.ceil(kg / 20))} bags of 20 kg`], ['Grout', `${f(Math.max(1, Math.ceil(g)))} kg`], ['Skirting, before doors', `${f(per / .3048)} running ft`]];
+    $('o-rows').replaceChildren(...rows.map(([a, b]) => { const d = document.createElement('div'), p = document.createElement('dt'), q = document.createElement('dd'); p.textContent = a; q.textContent = b; d.append(p, q); return d; }));
+  }
+  $('add').addEventListener('click', () => { rooms.push(unit === 'ft' ? { l: 10, w: 10 } : { l: 3, w: 3 }); draw(); calc(); });
+  document.querySelectorAll<HTMLInputElement>('[name=u]').forEach(r => r.addEventListener('change', () => { if (r.value === unit) return; const q = r.value === 'm' ? .3048 : 1 / .3048; rooms.forEach(o => { o.l = Math.round(o.l * q * 100) / 100; o.w = Math.round(o.w * q * 100) / 100; }); unit = r.value; draw(); calc(); }));
+  $('size').addEventListener('change', () => { $('box').value = String(boxOf[$('size').value] || 4); calc(); });
+  ['box', 'cw', 'ch', 'waste', 'joint'].forEach(i => $(i).addEventListener('input', calc)); draw(); calc();
+</script>

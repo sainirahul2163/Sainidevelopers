@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Pic from '../components/Pic.astro'; import Faq from '../components/Faq.astro'; import Close from '../components/Close.astro';
+import { site, areas } from '../data/site'; import { faq, service } from '../data/schema';
+const path = '/tile-renovation-pune-pcmc/', title = 'Tile Renovation in Pune & PCMC | Full Flats from 800 sq ft';
+const desc = 'Full-flat tile renovation in Pune and Pimpri-Chinchwad, from 800 sq ft. Old tiles out, new floors, bathrooms, kitchen and balconies in, by a contractor with 30+ years in tile.';
+const rooms: [string, string][] = [
+  ['Living room and bedrooms', 'New vitrified, porcelain or marble floors with skirting to match, running through the doorways without a break.'],
+  ['Bathrooms', 'Wall and floor tiles, the slope to the drain, niches, counters and thresholds.'],
+  ['Kitchen', 'Granite platform, dado tiles and floor.'],
+  ['Balconies and utility area', 'Tiles with grip, laid to drain outwards.'],
+];
+const stages: [string, string][] = [
+  ['Visit and measure', 'We look at the flat, tap the existing floor, check levels and door heights, and measure every room.'],
+  ['Choose the tiles', 'You choose tiles and stone. We work out the quantity, including cuts and spares, so that everything comes from one batch.'],
+  ['Written quotation', 'Room by room, with removal, laying, materials and debris shown separately so you can compare it with others.'],
+  ['Removal and preparation', 'Old tiles and loose bedding come out, debris goes down, and the base is brought to level. Wet areas are waterproofed and tested before tiling.'],
+  ['Laying', 'Rooms are set out first so that cuts fall where they are not noticed. Walls, floors, then stone.'],
+  ['Joints and handover', 'Grouting, cleaning, and a walk through the flat with you, tapping the tiles and checking the slopes.'],
+];
+const qs: [string, string][] = [
+  [`Why only flats of ${site.renovationMin} sq ft and above?`, 'A full flat lets one team stay on site and finish everything in order: removal, waterproofing, floors, walls and stone. Small single-room jobs do not work well that way.'],
+  ['Can we live in the flat during the work?', 'For a full retile it is better to move out. There is noise, dust and no usable bathroom for part of the time. If you must stay, plan the work in two halves.'],
+  ['How long does a full-flat renovation take?', 'It depends on the area, the number of bathrooms, whether old tiles come out, and the drying time for screed and waterproofing. You will get a schedule with the quotation once we have seen the flat.'],
+  ['Do we need permission from the society?', 'Most housing societies in Pune ask for a letter before work starts and limit noisy work to certain hours. Some also ask for a deposit and a plan for debris. Check with your managing committee before you fix a date.'],
+  ['Can you lay new tiles over the old ones?', 'In some rooms, yes. The old floor has to be firm, and the extra height has to clear doors and wardrobes. We do not suggest it for bathrooms, because it hides the state of the waterproofing. <a href="/guides/tile-over-old-tiles/">Read the full guide</a>.'],
+  ['What does tile renovation cost in Pune?', 'Published 2026 market rates put laying a standard vitrified floor at about ₹28 to ₹42 per sq ft for labour, before tiles, removal and adhesive. The <a href="/tools/renovation-cost-estimator/">cost estimator</a> adds all of it up for your flat.'],
+];
+---
+<Base title={title} description={desc} crumbs={[['Tile renovation', path]]} schema={[faq(qs), service('Full-flat tile renovation', desc, path)]}>
+  <Head h1="Tile renovation for full flats in Pune and PCMC" lead={`Old tiles out, new floors, bathrooms, kitchen and balconies in. We take flats of ${site.renovationMin} sq ft and above.`} crumbs={[['Tile renovation', path]]}>
+    <div class="btns"><a class="btn" href="#enquire">Ask for a visit</a><a class="btn line" href="/tools/renovation-cost-estimator/">Estimate the cost</a></div></Head>
+  <figure class="wrap"><div class="ba w"><Pic name="bath" alt="The same bathroom retiled with green wall tiles, terrazzo floor and a stone counter" eager sizes="94vw" /><div class="old"><Pic name="bath_old" alt="Old bathroom with small cream tiles, dark joints and missing pieces" eager sizes="94vw" /></div><input type="range" min="2" max="98" value="52" aria-label="Slide between the old and the new bathroom"><span class="bar2"></span></div><figcaption>3D visualisation of one bathroom, before and after. Drag to compare.</figcaption></figure>
+  <section class="sec wrap"><p class="say" style="max-width:24em">Renovation is a new service from a contractor who has tiled Pune’s buildings for {site.years} years. The same team of {site.team} that lays floors for builders now does it one flat at a time.</p></section>
+  <section class="sec white"><div class="wrap"><h2 style="margin-bottom:clamp(32px,4vw,64px)">What a full flat includes</h2><div class="pts">{rooms.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}</div></div></section>
+  <section class="sec wrap"><div class="split" style="align-items:start"><div style="position:sticky;top:110px"><h2>From the first visit to handover</h2><div class="set" style="margin-top:36px"><Pic name="herring" alt="Wood-finish tiles laid in herringbone" sizes="(min-width:860px) 46vw, 92vw" /></div></div><ol class="steps">{stages.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol></div></section>
+  <section class="sec blue"><div class="wrap split"><h2>What will it cost?</h2><div><p class="lead" style="color:#fff">Put in your area, the number of bathrooms and the tile you like. The estimator uses published market rates for 2026 and shows each part of the bill.</p><div class="btns" style="margin-top:28px"><a class="btn pale" href="/tools/renovation-cost-estimator/">Open the estimator</a></div></div></div></section>
+  <section class="sec wrap"><div class="split" style="align-items:start"><div><h2>Where we work</h2><p class="lead" style="margin-top:20px">Across Pimpri-Chinchwad and Pune.</p><p style="margin-top:18px"><a class="more" href="/areas/">All areas</a></p></div><p class="lead" style="max-width:none">{[...areas['Pimpri-Chinchwad (PCMC)'], ...areas['Pune West'], ...areas['Pune East'].slice(0, 4)].join(', ')} and nearby.</p></div></section>
+  <section class="sec white"><div class="wrap split" style="align-items:start"><h2>Questions about renovation</h2><Faq items={qs} /></div></section>
+  <Close title="Ask us to see your flat" kind="Full-flat tile renovation" text="Send the building, the carpet area and a few photos of the floors and bathrooms." />
+</Base>

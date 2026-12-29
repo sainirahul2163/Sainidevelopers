@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Faq from '../../components/Faq.astro'; import Close from '../../components/Close.astro'; import { faq, app } from '../../data/schema';
+const path = '/tools/tile-layout-planner/', desc = 'See your room tiled before you buy. Try tile sizes and patterns such as straight, brick, diagonal and herringbone, and see full tiles, cuts and thin strips.';
+const crumbs: [string, string][] = [['Tools', '/tools/'], ['Layout planner', path]];
+const qs: [string, string][] = [
+  ['Which tile pattern wastes the least?', 'A straight layout, followed by a one-third stagger. Diagonal and herringbone cut a tile along every wall, so they need more.'],
+  ['Should tiles start from the centre or the wall?', 'From the centre in most rooms, so that the cuts on opposite walls match. Starting from one wall is fine when that wall is the one everybody sees and the other side is under furniture.'],
+  ['Why do long tiles use a one-third stagger?', 'Long tiles are often very slightly curved. With a half stagger the highest point of one tile sits beside the lowest point of the next, which shows as a raised edge. A one-third stagger reduces it.'],
+];
+---
+<Base title="Tile Layout Planner: Patterns, Cuts & Tile Count for Your Room" description={desc} crumbs={crumbs} schema={[faq(qs), app('Tile layout planner', desc, path)]}>
+  <Head h1="Tile layout planner" lead="Set the room, change the tile, and watch the floor being laid." crumbs={crumbs} />
+  <section class="wrap" style="padding-bottom:var(--sec)"><div class="tool" style="grid-template-columns:minmax(0,4fr) minmax(0,8fr)" id="lp">
+    <form class="fs" onsubmit="return false">
+      <div class="f2" style="grid-template-columns:1fr 1fr"><div><label for="l">Length in ft</label><input id="l" type="number" min="3" max="60" step="any" value="16" inputmode="decimal"></div><div><label for="w">Width in ft</label><input id="w" type="number" min="3" max="60" step="any" value="11" inputmode="decimal"></div></div>
+      <div><span class="lab">Pattern</span><div class="seg">{[['straight', 'Straight'], ['half', 'Half brick'], ['third', 'One-third'], ['diagonal', 'Diagonal'], ['herring', 'Herringbone']].map(([v, n], i) => <><input type="radio" name="pat" id={'p-' + v} value={v} checked={!i}><label for={'p-' + v}>{n}</label></>)}</div></div>
+      <div><label for="s">Tile size</label><select id="s"><option value="600x600">600 × 600 mm</option><option value="1200x600" selected>600 × 1200 mm</option><option value="800x800">800 × 800 mm</option><option value="1600x800">800 × 1600 mm</option><option value="300x300">300 × 300 mm</option><option value="600x300">300 × 600 mm</option><option value="1200x200">200 × 1200 mm plank</option></select></div>
+      <div><label for="m">Finish</label><select id="m"><option value="marble">White marble look</option><option value="beige">Beige marble look</option><option value="porc">Plain grey porcelain</option><option value="oak">Wood look</option><option value="terrazzo">Terrazzo</option><option value="kota">Kota stone look</option><option value="verde">Green marble look</option><option value="galaxy">Black granite</option></select></div>
+      <label class="chk"><input type="checkbox" id="turn">Turn the tile sideways</label>
+      <label class="chk"><input type="checkbox" id="ctr" checked>Centre the layout to avoid thin strips</label>
+    </form>
+    <div><canvas id="cv" role="img" aria-label="Plan of the room with the tiles laid" style="width:100%;background:#3b3a37"></canvas>
+      <div class="out" style="padding-top:24px" aria-live="polite"><p id="tip" class="lead" style="color:#fff;max-width:none"></p><dl class="rows" id="rows"></dl></div></div>
+  </div></section>
+  <section class="sec white"><div class="wrap split" style="align-items:start"><h2>Picking a pattern</h2><Faq items={qs} /></div></section>
+  <Close title="Like what you see?" text="Send us the room size, the tile and the pattern, and we will take it from there." />
+</Base>
+<script>
+  import { layout, summary, type Tile } from '../../scripts/layout'; import { calm } from '../../scripts/site';
+  const $ = (i: string) => document.getElementById(i) as HTMLInputElement, cv = document.getElementById('cv') as unknown as HTMLCanvasElement, cx = cv.getContext('2d')!;
+  const counts: Record<string, number> = { marble: 4, beige: 3, porc: 2, oak: 4, terrazzo: 1, kota: 3, verde: 3, galaxy: 1 }, cache: Record<string, Promise<HTMLImageElement[]>> = {};
+  const load = (k: string) => cache[k] ??= Promise.all(Array.from({ length: counts[k] }, (_, i) => { const im = new Image(); im.src = `${(document.querySelector('meta[name=base]') as HTMLMetaElement)?.content || '/'}tex/${k}_${i}.webp`; return im.decode().then(() => im); }));
+  let raf = 0, tiles: Tile[] = [], W = 0, H = 0, tw = 0, th = 0, ims: HTMLImageElement[] = [], run = 0;
+  const rnd = (i: number) => Math.abs(Math.sin(i * 127.1 + 3.7) * 43758.5) % 1;
+  function frame(t: number) {
+    const s = cv.width / W; cx.fillStyle = '#4a4843'; cx.fillRect(0, 0, cv.width, cv.height); let busy = false;
+    tiles.forEach((k, i) => {
+      const d = calm ? 0 : (k.cy / H * .75 + k.cx / W * .25) * 900 + rnd(i) * 120, u = calm ? 1 : Math.min(1, Math.max(0, (t - d) / 420)); if (u < 1) busy = true; if (u <= 0) return; const e = 1 - (1 - u) ** 3;
+      cx.save(); cx.globalAlpha = Math.min(1, u * 2.5); cx.beginPath(); k.poly.forEach((p, j) => cx[j ? 'lineTo' : 'moveTo'](p[0] * s, p[1] * s - (1 - e) * 40)); cx.closePath(); cx.clip();
+      cx.translate(k.cx * s, k.cy * s - (1 - e) * 40); cx.rotate(k.rot + (1 - e) * (rnd(i + 9) - .5) * .3); const im = ims[Math.floor(rnd(i + 5) * ims.length)], g = Math.max(.6, 2 * s), tall = th > tw;
+      if (tall) cx.rotate(Math.PI / 2); if (rnd(i + 11) > .5) cx.rotate(Math.PI); const a = (tall ? th : tw) * s - g, b = (tall ? tw : th) * s - g, sc = Math.min(im.naturalWidth / a, im.naturalHeight / b), iw = a * sc, ih = b * sc;
+      cx.drawImage(im, (im.naturalWidth - iw) * rnd(i + 2), (im.naturalHeight - ih) * rnd(i + 3), iw, ih, -a / 2, -b / 2, a, b); cx.restore();
+    });
+    if (busy) raf = requestAnimationFrame(n => frame(n - run)); 
+  }
+  async function go() {
+    W = Math.min(60, Math.max(3, +$('l').value || 16)) * 304.8; H = Math.min(60, Math.max(3, +$('w').value || 11)) * 304.8; [tw, th] = $('s').value.split('x').map(Number); if ($('turn').checked) [tw, th] = [th, tw];
+    const pat = (document.querySelector('[name=pat]:checked') as HTMLInputElement).value; ims = await load($('m').value); tiles = layout(W, H, tw, th, pat, $('ctr').checked); const q = summary(tiles, W, H, tw, th);
+    const r = cv.parentElement!.clientWidth, d = Math.min(2, devicePixelRatio || 1); cv.width = r * d; cv.height = r * d * H / W;
+    const rows: [string, string][] = [['Room', `${Math.round(W * H / 92903)} sq ft`], ['Full tiles', String(q.full)], ['Cut tiles', String(q.cut)], ['Tiles to buy', `${q.buy}, including a few spare`], ['Extra over the floor area', `${Math.round(q.waste * 100)}%`]];
+    $('rows').replaceChildren(...rows.map(([a, b]) => { const e = document.createElement('div'), x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = a; y.textContent = b; e.append(x, y); return e; }));
+    const strip = Math.round(q.sliver); $('tip').textContent = (pat === 'diagonal' || pat === 'herring') ? 'This pattern cuts a tile along every wall, so buy more and allow more time.' : !isFinite(q.sliver) ? 'No cuts at all. The tile fits this room exactly.' : strip < Math.min(tw, th) / 3 ? `The thinnest strip is ${strip} mm. That is hard to cut cleanly and will catch the eye. Try another size or turn the tile.` : `The thinnest cut is ${strip} mm wide, which is comfortable to cut and looks deliberate.`;
+    if (q.waste > .2 && $('ctr').checked && pat === 'straight') { const o = summary(layout(W, H, tw, th, pat, false), W, H, tw, th); if (o.buy < q.buy) $('tip').textContent += ` Starting from one wall would need ${o.buy} tiles instead of ${q.buy}, with cuts on one side only.`; }
+    cancelAnimationFrame(raf); run = performance.now(); raf = requestAnimationFrame(n => frame(Math.max(0, n - run)));
+  }
+  document.querySelectorAll('#lp input,#lp select').forEach(e => e.addEventListener('input', go)); let lw = 0; new ResizeObserver(e => { const n = Math.round(e[0].contentRect.width); if (n !== lw) { lw = n; go(); } }).observe(cv.parentElement!);
+</script>

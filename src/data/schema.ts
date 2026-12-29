@@ -1,0 +1,6 @@
+import { site } from './site';
+const strip = (s: string) => s.replace(/<[^>]+>/g, '');
+export const faq = (items: [string, string][]) => ({ '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
+export const service = (name: string, description: string, path: string) => ({ '@type': 'Service', name, description, serviceType: name, url: site.url + path, provider: { '@id': site.url + '/#business' }, areaServed: ['Pune', 'Pimpri-Chinchwad'].map(n => ({ '@type': 'City', name: n })) });
+export const app = (name: string, description: string, path: string) => ({ '@type': 'WebApplication', name, description, url: site.url + path, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, provider: { '@id': site.url + '/#business' } });
+export const article = (headline: string, description: string, path: string, image: string) => ({ '@type': 'Article', headline, description, mainEntityOfPage: site.url + path, image: site.url + image, author: { '@id': site.url + '/#business' }, publisher: { '@id': site.url + '/#business' }, datePublished: '2026-12-29', dateModified: '2026-12-29' });

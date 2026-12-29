@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import { site, nav, services, wa } from '../data/site';
+interface Props { title: string; description: string; hero?: boolean; crumbs?: [string, string][]; schema?: any[]; image?: string; noindex?: boolean }
+const { title, description, hero = false, crumbs = [], schema = [], image = '/img/og.jpg', noindex = false } = Astro.props;
+const url = new URL(Astro.url.pathname, site.url).href;
+const biz: any = {
+  '@type': 'GeneralContractor', '@id': site.url + '/#business', name: site.name, url: site.url + '/',
+  description: 'Tile, granite and marble contractor in Pune and Pimpri-Chinchwad, working for builders and on full-flat tile renovation.',
+  email: site.email, telephone: site.people[0].tel, image: site.url + '/img/og.jpg', logo: site.url + '/icon-512.png',
+  contactPoint: site.people.map(p => ({ '@type': 'ContactPoint', name: p.name, telephone: p.tel, contactType: 'sales', areaServed: 'IN' })),
+  areaServed: [{ '@type': 'City', name: 'Pune' }, { '@type': 'City', name: 'Pimpri-Chinchwad' }, { '@type': 'City', name: 'Mumbai' }],
+  knowsAbout: ['Tile fitting', 'Tile renovation', 'Vitrified tile flooring', 'Granite work', 'Marble flooring', 'Bathroom tiling', 'Kitchen platforms'],
+  ...(site.address ? { address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.locality, addressRegion: 'Maharashtra', postalCode: site.address.postalCode, addressCountry: 'IN' } } : { address: { '@type': 'PostalAddress', addressLocality: 'Pune', addressRegion: 'Maharashtra', addressCountry: 'IN' } }),
+};
+const graph: any[] = [biz, { '@type': 'WebSite', '@id': site.url + '/#site', url: site.url + '/', name: site.name, publisher: { '@id': site.url + '/#business' }, inLanguage: 'en-IN' },
+  { '@type': 'WebPage', '@id': url, url, name: title, description, isPartOf: { '@id': site.url + '/#site' }, about: { '@id': site.url + '/#business' }, inLanguage: 'en-IN' }, ...schema];
+if (crumbs.length) graph.push({ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...crumbs].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(href, site.url).href })) });
+const path = Astro.url.pathname;
+const hi = wa('Hello Saini Developers, I would like to talk about tile work.');
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href={url}>
+{noindex && <meta name="robots" content="noindex">}
+<meta property="og:type" content="website"><meta property="og:site_name" content={site.name}><meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:image" content={site.url + image}><meta property="og:locale" content="en_IN"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content={hero ? '#b9b0a3' : '#f4f5f3'}>
+<meta name="geo.region" content="IN-MH"><meta name="geo.placename" content="Pune">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<slot name="head" />
+<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class:list={['hd', !hero && 'solid']}>
+  <div class="wrap">
+    <a class="brand" href="/">Saini Developers</a>
+    <nav aria-label="Main">{nav.map(([n, h]) => <a href={h} aria-current={path.startsWith(h) ? 'page' : undefined}>{n}</a>)}</nav>
+    <a class="btn" href={`tel:${site.people[0].tel}`}>Call {site.people[0].show}</a>
+    <details class="menu"><summary aria-label="Menu"><i></i><i></i></summary><div>{nav.map(([n, h]) => <a href={h}>{n}</a>)}<a href="/guides/">Guides</a><a href="/about/">About</a></div></details>
+  </div>
+</header>
+<main id="main"><slot /></main>
+<footer class="dark">
+  <div class="wrap top">
+    <div>{site.people.map(p => <a class="tel" href={`tel:${p.tel}`}>{p.show}<small>{p.name}</small></a>)}
+      <p style="margin-top:20px"><a class="more" href={`mailto:${site.email}`}>{site.email}</a></p>
+      {site.address && <p class="soft" style="margin-top:16px">{site.address.street}, {site.address.locality} {site.address.postalCode}</p>}</div>
+    <ul>{services.map(s => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}<li><a href="/tile-renovation-pune-pcmc/">Full-flat renovation</a></li></ul>
+    <ul><li><a href="/tools/tile-calculator/">Tile calculator</a></li><li><a href="/tools/tile-layout-planner/">Layout planner</a></li><li><a href="/tools/renovation-cost-estimator/">Cost estimator</a></li><li><a href="/tools/granite-platform-calculator/">Granite calculator</a></li><li><a href="/guides/">Guides</a></li></ul>
+    <ul><li><a href="/tile-contractor-for-builders-pune/">For builders</a></li><li><a href="/projects/">Projects</a></li><li><a href="/areas/">Areas we serve</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
+  </div>
+  <div class="wrap"><div class="end"><span>© {new Date().getFullYear()} Saini Developers, Pune</span><span>Room pictures on this site are 3D visualisations, not photographs of our projects.</span></div></div>
+</footer>
+<div class="bar"><a href={`tel:${site.people[0].tel}`}>Call</a><a href={hi} target="_blank" rel="noopener">WhatsApp</a></div>
+<script>
+  import '../scripts/site';
+</script>
+</body>
+</html>

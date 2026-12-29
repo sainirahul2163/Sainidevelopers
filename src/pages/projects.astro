@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Pic from '../components/Pic.astro'; import Close from '../components/Close.astro'; import { site, projects } from '../data/site';
+---
+<Base title="Projects in Pune & PCMC | Saini Developers" description="Projects Saini Developers has worked on in Pune and Pimpri-Chinchwad, including Ace Atmosphere by Jhamtani Group in Ravet." crumbs={[['Projects', '/projects/']]}>
+  <Head h1="Projects" lead={`${site.projects} completed across Pune and a few in Mumbai. We are adding them here one by one.`} crumbs={[['Projects', '/projects/']]} />
+  <div class="wrap">{projects.map((p, i) => <article style="padding-bottom:var(--sec)"><figure><div class="wide"><Pic name={p.img} alt={p.alt} eager={!i} sizes="94vw" /></div><figcaption>{p.credit}</figcaption></figure><div class="split" style="margin-top:28px;align-items:start"><h2>{p.name}</h2><div class="lead"><p>{p.builder}</p><p>{p.place}</p>{p.scope && <p style="margin-top:14px">{p.scope}</p>}</div></div></article>)}</div>
+  <section class="sec white"><div class="wrap split" style="align-items:start"><h2>Builders we have worked with</h2><ul class="links">{site.builders.map(b => <li style="padding:22px 0"><h3>{b}</h3></li>)}</ul></div></section>
+  <Close />
+</Base>

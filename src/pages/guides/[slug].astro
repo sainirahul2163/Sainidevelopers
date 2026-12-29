@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Pic from '../../components/Pic.astro'; import Faq from '../../components/Faq.astro'; import Close from '../../components/Close.astro'; import { guides } from '../../data/guides'; import { faq, article } from '../../data/schema';
+export const getStaticPaths = () => guides.map(g => ({ params: { slug: g.slug }, props: { g } }));
+const { g } = Astro.props; const path = `/guides/${g.slug}/`; const crumbs: [string, string][] = [['Guides', '/guides/'], [g.h1, path]];
+---
+<Base title={g.title} description={g.desc} crumbs={crumbs} schema={[article(g.h1, g.desc, path, `/img/${g.img}-1440.webp`), faq(g.faqs)]}>
+  <article><Head h1={g.h1} lead={g.lead} crumbs={crumbs} />
+  <figure class="wrap"><div class="wide"><Pic name={g.img} alt={g.alt} eager sizes="94vw" /></div><figcaption>3D visualisation</figcaption></figure>
+  <div class="sec wrap"><div class="grid"><div class="prose" style="grid-column:1/-1" set:html={g.html.replace('<h2>', '<h2 style="margin-top:0">')} /></div></div></article>
+  <section class="sec white"><div class="wrap split" style="align-items:start"><h2>Short answers</h2><Faq items={g.faqs} /></div></section>
+  <section class="sec wrap"><ul class="links">{guides.filter(x => x !== g).map(x => <li><a href={`/guides/${x.slug}/`}><h3>{x.h1}</h3><span>{x.lead}</span></a></li>)}</ul></section>
+  <Close kind="Full-flat tile renovation" />
+</Base>

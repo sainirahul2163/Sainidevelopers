@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Mini from '../../components/MiniCalc.astro'; import Close from '../../components/Close.astro';
+const t: [string, string, string][] = [
+  ['Tile calculator', '/tools/tile-calculator/', 'Tiles, boxes, adhesive, grout and skirting for as many rooms as you like.'],
+  ['Tile layout planner', '/tools/tile-layout-planner/', 'See your room tiled in different sizes and patterns, and where the cuts will fall.'],
+  ['Renovation cost estimator', '/tools/renovation-cost-estimator/', 'A cost range for retiling a full flat, using published 2026 market rates.'],
+  ['Granite platform calculator', '/tools/granite-platform-calculator/', 'Square feet of stone and running feet of edge for your kitchen shape.']];
+---
+<Base title="Free Tile & Granite Calculators for Homes | Saini Developers" description="Free tools for tile work: tile quantity calculator, room layout planner, renovation cost estimator for Pune flats, and kitchen granite platform calculator." crumbs={[['Tools', '/tools/']]}>
+  <Head h1="Work it out before you buy" lead="Four free tools for tile, stone and renovation. No sign-up." crumbs={[['Tools', '/tools/']]} />
+  <section class="wrap" style="padding-bottom:var(--sec)"><ul class="links">{t.map(([a, h, d]) => <li><a href={h}><h2 style="font-size:clamp(24px,2.6vw,40px)">{a}</h2><span>{d}</span></a></li>)}</ul></section>
+  <Mini /><Close />
+</Base>

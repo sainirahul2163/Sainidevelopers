@@ -1,0 +1,15 @@
+---
+import { site } from '../data/site';
+interface Props { kind?: string }
+const { kind = '' } = Astro.props;
+const kinds = ['Full-flat tile renovation', 'Tile work for a building project', 'Granite or marble work', 'Something else'];
+---
+<form class="ask fs" data-wa={site.whatsapp} data-mail={site.email}>
+  <div class="f2"><div><label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name" required></div>
+  <div><label for="q-kind">Work</label><select id="q-kind" name="kind">{kinds.map(k => <option selected={k === kind}>{k}</option>)}</select></div></div>
+  <div class="f2"><div><label for="q-place">Location</label><input id="q-place" name="place" placeholder="Wakad" autocomplete="address-level2"></div>
+  <div><label for="q-area">Area in sq ft</label><input id="q-area" name="area" inputmode="numeric" placeholder="950"></div></div>
+  <div><label for="q-note">What needs doing</label><textarea id="q-note" name="note"></textarea></div>
+  <div class="btns"><button class="btn" value="wa">Send on WhatsApp</button><button class="btn line" value="mail">Send by email</button></div>
+  <p class="hint">This opens WhatsApp or your email app with the message ready. Renovation is for full flats of {site.renovationMin} sq ft and above.</p>
+</form>

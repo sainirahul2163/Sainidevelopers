@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Pic from '../../components/Pic.astro'; import Close from '../../components/Close.astro'; import { services } from '../../data/site';
+const crumbs: [string, string][] = [['Services', '/services/']];
+---
+<Base title="Tile, Granite & Marble Services in Pune | Saini Developers" description="Floor tiles, bathroom tiles, kitchen platforms, granite and marble work in Pune and PCMC, plus full-flat tile renovation from 800 sq ft." crumbs={crumbs}>
+  <Head h1="Tile, granite and marble work" lead="Every hard surface in a home or a building, from the lobby floor to the last strip of skirting." crumbs={crumbs} />
+  <div class="wrap" style="padding-bottom:var(--sec)">{services.map((s, i) => <a href={`/services/${s.slug}/`} class="split" style="text-decoration:none;padding-block:clamp(28px,4vw,64px);border-top:1px solid var(--joint)"><div style={i % 2 ? 'order:2' : ''}><h2>{s.name}</h2><p class="lead" style="margin-top:16px">{s.short}</p><p style="margin-top:20px"><span class="more">{`See ${s.name.toLowerCase()} work`}</span></p></div><div class:list={[i && 'set']}><Pic name={s.img} alt={s.alt} eager={!i} sizes="(min-width:860px) 46vw, 92vw" /></div></a>)}</div>
+  <Close />
+</Base>

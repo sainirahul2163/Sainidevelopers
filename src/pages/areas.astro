@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Close from '../components/Close.astro'; import { areas } from '../data/site';
+---
+<Base title="Areas We Serve: Tile Contractor in Pune, Wakad, Hinjewadi, Baner" description="Saini Developers takes tile, granite and marble work and full-flat renovation across Pimpri-Chinchwad and Pune, from Ravet, Wakad and Hinjewadi to Baner, Kharadi and Kondhwa." crumbs={[['Areas', '/areas/']]}>
+  <Head h1="Tile work across Pune and PCMC" lead="We take builder projects and full-flat renovations in these areas and the ones between them." crumbs={[['Areas', '/areas/']]} />
+  <section class="wrap" style="padding-bottom:var(--sec)"><div class="arealist">{Object.entries(areas).map(([k, v]) => <div><h2 style="font-size:clamp(22px,1.9vw,30px)">{k}</h2><ul>{v.map(a => <li>{a}</li>)}</ul></div>)}</div></section>
+  <section class="sec white"><div class="wrap split" style="align-items:start"><h2>Old flats and new ones need different things</h2><div class="prose"><p>In the older parts of the city, such as Kothrud, Aundh, Nigdi and Chinchwad, a retile usually starts with thick cement bedding that has to come out, and floors that have settled out of level. Removal and levelling take a bigger share of the work.</p><p>In newer towers around Ravet, Wakad, Hinjewadi and Kharadi, the base is flatter, and people mostly want to replace the builder’s tile with a larger one. Society rules on working hours, lifts and debris matter more there, so check them first.</p><p><a class="more" href="/tile-renovation-pune-pcmc/">Full-flat tile renovation</a></p></div></div></section>
+  <Close />
+</Base>

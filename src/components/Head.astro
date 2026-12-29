@@ -1,0 +1,5 @@
+---
+interface Props { h1: string; lead?: string; crumbs?: [string, string][]; }
+const { h1, lead, crumbs = [] } = Astro.props;
+---
+<div class="ph wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a>{crumbs.map(([n, h], i) => <><span aria-hidden="true">/</span>{i < crumbs.length - 1 ? <a href={h}>{n}</a> : <span aria-current="page">{n}</span>}</>)}</nav><h1>{h1}</h1>{lead && <p class="lead">{lead}</p>}<slot /></div>

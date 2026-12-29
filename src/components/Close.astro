@@ -1,0 +1,10 @@
+---
+import Ask from './Ask.astro'; import { site, wa } from '../data/site';
+interface Props { title?: string; text?: string; kind?: string }
+const { title = 'Tell us what needs tiling', text = 'Send the location, the area and a photo or drawing if you have one. We will tell you what we need to see before we can price it.', kind } = Astro.props;
+---
+<section class="sec" id="enquire"><div class="wrap split" style="align-items:start">
+  <div><h2>{title}</h2><p class="lead" style="margin-top:22px">{text}</p>
+  <p style="margin-top:28px">{site.people.map(p => <><a class="more" href={`tel:${p.tel}`}>{p.show}</a> <span class="soft">{p.name}</span><br /></>)}</p></div>
+  <Ask kind={kind} />
+</div></section>

@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Ask from '../components/Ask.astro'; import { site } from '../data/site';
+---
+<Base title="Contact Saini Developers | Tile Contractor in Pune" description="Call +91 70235 04327 or +91 98504 84327, or send your tile, granite or renovation enquiry on WhatsApp. Pune and Pimpri-Chinchwad." crumbs={[['Contact', '/contact/']]} schema={[{ '@type': 'ContactPage', url: site.url + '/contact/', about: { '@id': site.url + '/#business' } }]}>
+  <Head h1="Talk to us" crumbs={[['Contact', '/contact/']]} />
+  <section class="wrap split" style="align-items:start;padding-bottom:var(--sec)"><div><ul class="links">{site.people.map(p => <li><a href={`tel:${p.tel}`} style="grid-template-columns:1fr 24px"><div><span style="font-size:clamp(28px,3.4vw,54px);font-weight:560;font-stretch:110%;letter-spacing:-.035em;line-height:1.1;display:block">{p.show}</span><span class="soft">{p.name}</span></div></a></li>)}<li style="padding:24px 0"><a class="more" style="display:inline;padding:0;overflow-wrap:anywhere" href={`mailto:${site.email}`}>{site.email}</a></li></ul>
+    <p class="lead" style="margin-top:24px">{site.address ? `${site.address.street}, ${site.address.locality} ${site.address.postalCode}` : 'Pune, Maharashtra. We work across Pune and Pimpri-Chinchwad.'}</p></div><Ask /></section>
+</Base>
+<style is:global>.links li>a.more::after{content:none}</style>
