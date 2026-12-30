@@ -24,6 +24,7 @@ Any static host works (Vercel, Netlify, Cloudflare Pages). Build command `npm ru
 | What | Where |
 | --- | --- |
 | Phone numbers, email, address, builders, projects, areas | `src/data/site.ts` |
+| Builder logos | `builderLogos` in `src/data/site.ts`, pictures in `public/img/builders` |
 | Service page text | `src/data/content.ts` |
 | Guides | `src/data/guides.ts` |
 | Google search data (schema) | `src/data/schema.ts` |
@@ -42,5 +43,7 @@ Any static host works (Vercel, Netlify, Cloudflare Pages). Build command `npm ru
 The home page film, the rooms and the floor animation are 3D renders made for this site. They are not photos of finished projects, so don't caption them as such. The tile ideas film was supplied by the business and shows design ideas, not finished jobs. The Ace Atmosphere picture is the builder's artist's impression.
 
 The Blender scripts are in `render/`. You don't need them to run or change the site. `render/render.sh` lists every step in order, and `tools/assets.py` turns the results into web files.
+
+The builders' logos belong to those companies and are shown only to say who the business has worked with. Lodha, Godrej Properties and VTP Realty come from the companies' own websites. The Jhamtani and Gera files come from a property listing site and match the logos those companies use themselves. Ask each builder before the site goes live.
 
 The font is Mona Sans, under the SIL Open Font License (`public/fonts/OFL.txt`).

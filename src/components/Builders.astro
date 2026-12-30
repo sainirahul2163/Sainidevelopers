@@ -1,0 +1,5 @@
+---
+import { site, builderLogos as logos } from '../data/site';
+---
+<ul class="cells" aria-label="Builders we have worked with">{site.builders.map(b => { const l = logos[b]; return <li>{l ? <img src={`/img/builders/${l.file}.webp`} width={l.w} height={l.h} style={`--w:${l.size}`} alt={`${l.name} logo`} loading="lazy" decoding="async" /> : <span>{b}</span>}</li>; })}</ul>
+<p class="fine">Logos belong to their respective companies.</p>

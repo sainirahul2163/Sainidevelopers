@@ -14,6 +14,15 @@ export const site = {
   renovationMin: 800,
   builders: ['Lodha', 'Jhamtani Group', 'Gera', 'Godrej', 'VTP Realty'],
 };
+// Builder logos, as the companies publish them. size is the width shown, in % of the tile, set so they look equally big.
+// A builder with no entry here shows as text.
+export const builderLogos: Record<string, { file: string; name: string; w: number; h: number; size: number }> = {
+  'Lodha': { file: 'lodha', name: 'Lodha', w: 480, h: 76, size: 62 },
+  'Jhamtani Group': { file: 'jhamtani', name: 'Jhamtani', w: 480, h: 152, size: 70 },
+  'Gera': { file: 'gera', name: 'Gera Developments', w: 364, h: 114, size: 60 },
+  'Godrej': { file: 'godrej-properties', name: 'Godrej Properties', w: 480, h: 99, size: 68 },
+  'VTP Realty': { file: 'vtp-realty', name: 'VTP Realty', w: 198, h: 203, size: 38 },
+};
 // Add a project: copy the block, put its photo in public/img, set photo:true when it is a real site photo.
 export const projects = [
   {

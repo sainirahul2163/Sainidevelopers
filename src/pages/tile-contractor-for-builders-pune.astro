@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Pic from '../components/Pic.astro'; import Faq from '../components/Faq.astro'; import Close from '../components/Close.astro';
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Pic from '../components/Pic.astro'; import Faq from '../components/Faq.astro'; import Builders from '../components/Builders.astro'; import Close from '../components/Close.astro';
 import { site } from '../data/site'; import { faq, service } from '../data/schema';
 const path = '/tile-contractor-for-builders-pune/', desc = 'Tile, granite and marble contractor for builders and developers in Pune and PCMC. A team of 60+, 100+ completed projects, and end-to-end tile packages for residential towers.';
 const qs: [string, string][] = [
@@ -13,7 +13,7 @@ const ctl: [string, string][] = [['Sample flat first', 'One unit tiled and appro
 <Base title="Tile Contractor for Builders in Pune & PCMC | Saini Developers" description={desc} crumbs={[['For builders', path]]} schema={[faq(qs), service('Tile, granite and marble contracting for builders', desc, path)]}>
   <Head h1="Tile contractors for Pune’s builders" lead="End-to-end tile, granite and marble packages for residential projects, with our own team on site." crumbs={[['For builders', path]]}><div class="btns"><a class="btn" href="#enquire">Send a project</a><a class="btn line" href="/projects/">Our projects</a></div></Head>
   <figure class="wrap"><div class="wide"><Pic name="lobby" alt="Marble entrance lobby with a dark granite staircase" eager sizes="94vw" /></div><figcaption>3D visualisation</figcaption></figure>
-  <section class="sec wrap"><p class="say">{site.years} years, {site.projects} completed projects and a team of {site.team}. We have worked with {site.builders.slice(0, -1).join(', ')} and {site.builders.at(-1)}.</p></section>
+  <section class="sec wrap"><p class="say">{site.years} years, {site.projects} completed projects and a team of {site.team}. We have worked with {site.builders.slice(0, -1).join(', ')} and {site.builders.at(-1)}.</p><Builders /></section>
   <section class="sec white"><div class="wrap"><h2 style="margin-bottom:clamp(32px,4vw,64px)">What we take on</h2><div class="pts">{items.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}</div></div></section>
   <section class="sec wrap"><div class="split" style="align-items:start"><h2>Keeping two hundred flats the same</h2><ol class="steps">{ctl.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol></div></section>
   <section class="sec white"><div class="wrap split" style="align-items:start"><h2>Questions from site teams</h2><Faq items={qs} /></div></section>

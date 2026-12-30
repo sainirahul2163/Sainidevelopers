@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro'; import Pic from '../components/Pic.astro'; import Faq from '../components/Faq.astro'; import Close from '../components/Close.astro'; import Mini from '../components/MiniCalc.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import TileIdeas from '../components/TileIdeas.astro';
+import Builders from '../components/Builders.astro';
 import { site, services, projects, areas, wa } from '../data/site'; import { faq } from '../data/schema';
 const qs: [string, string][] = [
   ['Which areas do you work in?', 'Pune and Pimpri-Chinchwad (PCMC). All our work has been in Pune, with a few projects in Mumbai.'],
@@ -19,8 +20,7 @@ const layers = [
 ];
 const p = projects[0];
 // The strip of materials above "What we lay": picture, name, service page
-const floor = 'floor-tile-fitting-pune', bathp = 'bathroom-tile-work-pune';
-const mats = [['marble', 'Marble', 'marble-flooring-pune'], ['patterned', 'Patterned', bathp], ['granite', 'Granite', 'granite-work-pune'], ['wood', 'Wood finish', floor], ['fishscale', 'Fish scale', bathp], ['vitrified', 'Vitrified', floor], ['terrazzo', 'Terrazzo', floor], ['stone', 'Stone look', floor]];
+const mats = [['marble', 'Marble'], ['patterned', 'Patterned'], ['granite', 'Granite'], ['wood', 'Wood finish'], ['fishscale', 'Fish scale'], ['vitrified', 'Vitrified'], ['terrazzo', 'Terrazzo'], ['stone', 'Stone look']];
 ---
 <Base hero title="Tile Contractor in Pune & PCMC | Saini Developers" description="Tile, granite and marble contractors in Pune with 30+ years of work, a team of 60+ and 100+ completed projects. For builders, and full-flat tile renovation from 800 sq ft." schema={[faq(qs)]}>
   <Fragment slot="head">
@@ -38,8 +38,8 @@ const mats = [['marble', 'Marble', 'marble-flooring-pune'], ['patterned', 'Patte
 
   <section class="sec"><div class="wrap">
     <p class="say">Saini Developers is a family tile contracting business. Our team of {site.team} people has completed {site.projects} projects across Pune, and a few in Mumbai, working in ceramic, vitrified, granite and marble.</p>
-    <p class="lead" style="margin-top:clamp(48px,6vw,104px)">Builders we have worked with</p>
-    <div class="cells">{site.builders.map(b => <span>{b}</span>)}</div>
+    <h2 style="margin-top:clamp(56px,7vw,120px)">Builders we have worked with</h2>
+    <Builders />
   </div></section>
 
   <section style="padding-bottom:clamp(40px,4vw,72px)"><div class="wrap">
@@ -49,7 +49,7 @@ const mats = [['marble', 'Marble', 'marble-flooring-pune'], ['patterned', 'Patte
   </div></section>
 
   <section class="dark" style="padding-bottom:var(--sec)">
-    <ul class="mats" aria-label="Materials we lay">{mats.map(([f, n, u], i) => <li style={`--i:${i}`}><a href={`/services/${u}/`}><img src={`/tex/mat-${f}.webp`} width="520" height="390" alt="" loading="lazy" decoding="async"><span>{n}</span></a></li>)}</ul>
+    <ul class="mats" aria-label="Materials we lay">{mats.map(([f, n], i) => <li style={`--i:${i}`}><img src={`/tex/mat-${f}.webp`} width="520" height="390" alt="" loading="lazy" decoding="async"><span>{n}</span></li>)}</ul>
     <div class="wrap">
     <div class="svc"><div><h2>What we lay</h2><p class="lead" style="margin-top:20px">One contractor for every hard surface in the building.</p>
       <ol>{services.map(s => <li data-img={`/img/${s.img}-1440.webp`}><a href={`/services/${s.slug}/`}><h3>{s.name}</h3><p>{s.short}</p><Pic name={s.img} alt={s.alt} sizes="92vw" /></a></li>)}</ol></div>
