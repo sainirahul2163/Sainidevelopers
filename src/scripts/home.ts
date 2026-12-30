@@ -29,7 +29,7 @@ function sequence(cv: HTMLCanvasElement, dir: string, list: number[], cover: boo
   }, ready: () => im[0] != null && im[4] != null && im[8] != null };
 }
 const prog = (el: HTMLElement) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
-const lay = document.querySelector<HTMLElement>('.lay')!, ground = document.querySelector<HTMLElement>('.ground')!;
+const lay = document.querySelector<HTMLElement>('.lay')!, mats = document.querySelector<HTMLElement>('.mats')!;
 
 // Hero film: the still shows first, the video fades in once it plays.
 {
@@ -47,21 +47,15 @@ const lay = document.querySelector<HTMLElement>('.lay')!, ground = document.quer
 if (!calm) {
   const ls = sequence(lay.querySelector('canvas')!, 'l', N.l, false);
   const li = [...lay.querySelectorAll('li')];
-  const tiles = [...ground.children] as HTMLElement[], cols = +getComputedStyle(ground).getPropertyValue('--c'), rows = +getComputedStyle(ground).getPropertyValue('--r');
-  const seed = tiles.map((_, i) => (Math.sin(i * 91.7) * 43758.5) % 1);
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { ls.load(); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(lay);
   const tick = () => {
     const lr = lay.getBoundingClientRect();
     if (lr.top < innerHeight && lr.bottom > 0) { const p = prog(lay); ls.draw(clamp((p - .06) / .8)); const k = Math.min(li.length - 1, Math.floor(clamp((p - .02) / .88) * li.length)); li.forEach((x, i) => x.classList.toggle('on', i === li.length - 1 - k)); }
-    const gr = ground.getBoundingClientRect();
-    if (gr.top < innerHeight && gr.bottom > -200) {
-      const p = clamp((innerHeight - gr.top) / (gr.height + innerHeight * .2));
-      tiles.forEach((el, i) => { const y = Math.floor(i / cols), x = i % cols, at = 1 - (y + .6 * (x / cols) + .7 * Math.abs(seed[i])) / (rows + 1.3), u = clamp((p - at * .78) / .22), e = 1 - (1 - u) ** 3;
-        el.style.opacity = u > 0 ? '1' : '0'; el.style.transform = u >= 1 ? 'none' : `translateY(${-(1 - e) * 150}px) rotate(${(1 - e) * seed[i] * 14}deg) scale(${.55 + e * .45})`; });
-    }
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+  // materials strip: the eight tiles drop into place once, only if the strip is still below the fold
+  if (mats.getBoundingClientRect().top > innerHeight) { mats.classList.add('wait'); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { mats.classList.remove('wait'); o.disconnect(); } }, { threshold: .25 }).observe(mats); }
 }
 
 // Services panel: four by four tiles are re-laid with the picture of the service you are on.

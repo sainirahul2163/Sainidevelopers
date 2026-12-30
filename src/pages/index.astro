@@ -18,6 +18,9 @@ const layers = [
   ['Slab', 'Checked for level, cracks and damp before work starts.'],
 ];
 const p = projects[0];
+// The strip of materials above "What we lay": picture, name, service page
+const floor = 'floor-tile-fitting-pune', bathp = 'bathroom-tile-work-pune';
+const mats = [['marble', 'Marble', 'marble-flooring-pune'], ['patterned', 'Patterned', bathp], ['granite', 'Granite', 'granite-work-pune'], ['wood', 'Wood finish', floor], ['fishscale', 'Fish scale', bathp], ['vitrified', 'Vitrified', floor], ['terrazzo', 'Terrazzo', floor], ['stone', 'Stone look', floor]];
 ---
 <Base hero title="Tile Contractor in Pune & PCMC | Saini Developers" description="Tile, granite and marble contractors in Pune with 30+ years of work, a team of 60+ and 100+ completed projects. For builders, and full-flat tile renovation from 800 sq ft." schema={[faq(qs)]}>
   <Fragment slot="head">
@@ -45,8 +48,9 @@ const p = projects[0];
     <div class="split" style="margin-top:clamp(24px,3vw,48px);align-items:start"><h2>{p.name}</h2><div><p class="lead">A project we have worked on for {p.builder}, in {p.place}.</p><p style="margin-top:20px"><a class="more" href="/projects/">Our projects</a></p></div></div>
   </div></section>
 
-  <div class="ground" aria-hidden="true">{Array.from({ length: 36 }).map(() => <i></i>)}</div>
-  <section class="dark" style="padding-block:clamp(40px,5vw,88px) var(--sec)"><div class="wrap">
+  <section class="dark" style="padding-bottom:var(--sec)">
+    <ul class="mats" aria-label="Materials we lay">{mats.map(([f, n, u], i) => <li style={`--i:${i}`}><a href={`/services/${u}/`}><img src={`/tex/mat-${f}.webp`} width="520" height="390" alt="" loading="lazy" decoding="async"><span>{n}</span></a></li>)}</ul>
+    <div class="wrap">
     <div class="svc"><div><h2>What we lay</h2><p class="lead" style="margin-top:20px">One contractor for every hard surface in the building.</p>
       <ol>{services.map(s => <li data-img={`/img/${s.img}-1440.webp`}><a href={`/services/${s.slug}/`}><h3>{s.name}</h3><p>{s.short}</p><Pic name={s.img} alt={s.alt} sizes="92vw" /></a></li>)}</ol></div>
       <div><div class="panel" aria-hidden="true"></div></div></div>
